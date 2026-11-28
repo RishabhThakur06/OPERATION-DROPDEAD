@@ -1,0 +1,1 @@
+{"size": 8, "mp": [1, 1], "file": [1, 8], "mines": [[6, 6], [7, 3], [7, 8], [8, 4]], "actions": 100, "intel_truth": [true, false, false, true, false, true, true, false, false, true, true, true, true, true]}
