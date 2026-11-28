@@ -7,7 +7,6 @@ Implements:
 - Exact connected-component frontier model checking with global mine bounds (3..5).
 """
 from collections import defaultdict
-from itertools import combinations
 from sim import SIZE, MP, manhattan, neighbours
 
 

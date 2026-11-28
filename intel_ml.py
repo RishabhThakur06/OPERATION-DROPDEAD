@@ -19,17 +19,24 @@ from sim import SIZE
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_DIR, "models")
+_CLF_CACHE = None
+_REG_CACHE = None
 
 
 class IntelEngine:
     """Fuses pre-mission intel, SIGINT clustering, and listening-post regression."""
 
     def __init__(self, sim, clear_threshold=0.80, mine_threshold=0.55):
+        global _CLF_CACHE, _REG_CACHE
         self.clear_threshold = clear_threshold
         self.mine_threshold = mine_threshold
 
-        self.clf = joblib.load(os.path.join(MODEL_DIR, "intel_clf.joblib"))
-        self.reg = joblib.load(os.path.join(MODEL_DIR, "ping_reg.joblib"))
+        if _CLF_CACHE is None:
+            _CLF_CACHE = joblib.load(os.path.join(MODEL_DIR, "intel_clf.joblib"))
+        if _REG_CACHE is None:
+            _REG_CACHE = joblib.load(os.path.join(MODEL_DIR, "ping_reg.joblib"))
+        self.clf = _CLF_CACHE
+        self.reg = _REG_CACHE
 
         self.reports = self._load_and_score_intel(sim.map_path("intel_live.csv"))
         self.sigint_heatmap = self._cluster_sigint(sim.map_path("sigint_pings.csv"))
@@ -159,9 +166,34 @@ class IntelEngine:
         for rep in self.reports:
             if rep["dropped"] or rep["cell"] != cell:
                 continue
-            p = rep["p_accurate"]
+            p = min(0.95, rep["p_accurate"])
             if rep["claim"] == "MINE" and p >= self.mine_threshold:
                 adj += 0.35 * (p - 0.5)
             elif rep["claim"] == "CLEAR" and p >= 0.65:
                 adj -= 0.25 * (p - 0.5)
         return adj
+
+    def adjust_mine_prob_odds(self, p_kb, cell, odds_weight=0.5, max_log_odds=1.5):
+        """
+        Adjust KB mine probability `p_kb` using non-dropped intel via a bounded
+        log-odds update. Report accuracy is capped at 0.95, and the resulting
+        probability is strictly bounded in (0, 1) so intel never forces 0 or 1.
+        """
+        p0 = min(1.0 - 1e-4, max(1e-4, float(p_kb)))
+        log_odds = math.log(p0 / (1.0 - p0))
+        shift = 0.0
+        for rep in self.reports:
+            if rep["dropped"] or rep["cell"] != cell:
+                continue
+            acc = min(0.95, max(0.05, float(rep["p_accurate"])))
+            if acc <= 0.5:
+                continue
+            lr = math.log(acc / (1.0 - acc))
+            if rep["claim"] == "MINE":
+                shift += odds_weight * lr
+            elif rep["claim"] == "CLEAR":
+                shift -= odds_weight * lr
+        shift = max(-max_log_odds, min(max_log_odds, shift))
+        new_log_odds = log_odds + shift
+        p_adj = 1.0 / (1.0 + math.exp(-new_log_odds))
+        return min(1.0 - 1e-4, max(1e-4, p_adj))

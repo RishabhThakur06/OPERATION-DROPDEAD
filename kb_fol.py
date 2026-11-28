@@ -162,6 +162,8 @@ class FirstOrderKB:
     def __init__(self):
         self.facts = set()
         self.facts_by_pred = defaultdict(set)
+        self.facts_by_pred_arg1 = defaultdict(lambda: defaultdict(set))
+        self.facts_by_pred_arg2 = defaultdict(lambda: defaultdict(set))
         self.rules = []
         self._init_grid_background()
         self._init_rules()
@@ -222,6 +224,10 @@ class FirstOrderKB:
         if atom not in self.facts:
             self.facts.add(atom)
             self.facts_by_pred[atom.pred].add(atom)
+            if len(atom.args) >= 1:
+                self.facts_by_pred_arg1[atom.pred][atom.args[0]].add(atom)
+            if len(atom.args) >= 2:
+                self.facts_by_pred_arg2[atom.pred][atom.args[1]].add(atom)
             return True
         return False
 
@@ -283,7 +289,12 @@ class FirstOrderKB:
             yield theta
             return
         goal = subst(theta, body[idx])
-        candidates = self.facts_by_pred.get(goal.pred, ())
+        if len(goal.args) >= 2 and not is_var(goal.args[1]):
+            candidates = self.facts_by_pred_arg2[goal.pred].get(goal.args[1], ())
+        elif len(goal.args) >= 1 and not is_var(goal.args[0]):
+            candidates = self.facts_by_pred_arg1[goal.pred].get(goal.args[0], ())
+        else:
+            candidates = self.facts_by_pred.get(goal.pred, ())
         for fact in list(candidates):
             theta2 = unify(goal, fact, theta)
             if theta2 is not None:

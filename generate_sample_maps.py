@@ -33,6 +33,24 @@ SAMPLE_SPECS = {
         "mines": [[1, 3], [3, 1], [3, 3], [5, 5], [7, 4]],
         "seed": 303,
     },
+    "map_F": {
+        # Diagonal mine barrier forcing long-range safe routing to [8, 8]
+        "file": [8, 8],
+        "mines": [[2, 3], [3, 4], [4, 5], [5, 6], [6, 7]],
+        "seed": 404,
+    },
+    "map_G": {
+        # File at [5, 3] boxed in by mines on 3 sides (tests frontier MC + signal lock-on)
+        "file": [5, 3],
+        "mines": [[2, 2], [3, 4], [4, 2], [4, 4], [6, 5]],
+        "seed": 505,
+    },
+    "map_H": {
+        # Solvable forced-guess wall with a single safe gap at (2, 3)
+        "file": [7, 7],
+        "mines": [[1, 4], [3, 2], [4, 1], [5, 5], [7, 6]],
+        "seed": 606,
+    },
 }
 
 
@@ -120,5 +138,8 @@ def make_map(name, spec):
 
 if __name__ == "__main__":
     for name, spec in SAMPLE_SPECS.items():
+        if os.path.exists(os.path.join(MAPS_DIR, f"{name}.json")):
+            print(f"Skipping existing {name}")
+            continue
         make_map(name, spec)
         print(f"Generated {name}: file={spec['file']}, mines={spec['mines']}")
