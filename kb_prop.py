@@ -35,7 +35,7 @@ def resolve(c1, c2):
         comp = (sym, not pos)
         if comp in c2:
             new_c = (c1 - {lit}) | (c2 - {comp})
-            # Skip tautologies containing both P and ~P
+           
             syms_pos = {s for s, p in new_c if p}
             syms_neg = {s for s, p in new_c if not p}
             if not (syms_pos & syms_neg):
@@ -55,7 +55,7 @@ def resolution_proves(clauses, query_lit, max_iters=500):
     kb = set(clauses)
     kb.add(neg_query)
 
-    # Track parent clauses for proof reconstruction
+    
     parents = {c: None for c in kb}
     new_clauses = set()
     iters = 0
@@ -65,7 +65,7 @@ def resolution_proves(clauses, query_lit, max_iters=500):
         clause_list = sorted(kb, key=len)
         n = len(clause_list)
         added = False
-        # Prioritize unit clauses (unit resolution)
+      
         for i in range(n):
             for j in range(i + 1, n):
                 c1, c2 = clause_list[i], clause_list[j]
@@ -127,16 +127,16 @@ class PropositionalKB:
         self.file_candidates = set(ALL_CELLS)
         self.proven_file = None
 
-        # Each entry: (origin_cell, set_of_neighbour_cells)
+        
         self.tremor_clauses = []
-        self.observations = {}  # cell -> {"tremor": bool, "signal": str}
+        self.observations = {}  
 
-        # CNF clauses for resolution proofs
+        
         self.cnf_clauses = set()
         for c in self.safe:
             self.cnf_clauses.add(frozenset({(sym_mine(c), False)}))
 
-        # Exact posterior mine probability for unproven cells
+        
         self.mine_probs = {}
 
     def tell(self, percept):
@@ -152,16 +152,16 @@ class PropositionalKB:
         self.observations[pos] = {"tremor": tremor, "signal": signal}
 
         if has_file:
-            # If we already picked up the file, we know where it was (or it's carried)
+           
             if self.proven_file is None and pos != MP:
                 pass
             self.file_candidates.clear()
         else:
-            # Stepping on pos without picking up the file means file is not at pos
+           
             self.file_candidates.discard(pos)
             self.cnf_clauses.add(frozenset({(sym_file(pos), False)}))
 
-            # Signal rules
+           
             if signal == "NONE":
                 for c in ALL_CELLS:
                     if manhattan(pos, c) <= 2:
@@ -176,14 +176,14 @@ class PropositionalKB:
                 self.file_candidates &= ring1
                 self.cnf_clauses.add(frozenset({(sym_file(c), True) for c in ring1}))
 
-        # Tremor rules
+        
         nbrs = neighbours(pos)
         if not tremor:
             for n in nbrs:
                 self.safe.add(n)
                 self.cnf_clauses.add(frozenset({(sym_mine(n), False)}))
         else:
-            # Avoid duplicate tremor clauses for the same origin
+            
             if not any(orig == pos for orig, _ in self.tremor_clauses):
                 self.tremor_clauses.append((pos, set(nbrs)))
                 self.cnf_clauses.add(frozenset({(sym_mine(n), True) for n in nbrs}))
@@ -196,7 +196,7 @@ class PropositionalKB:
         while changed:
             changed = False
 
-            # 1. File-mine mutual exclusion & unique file deduction
+            
             self.file_candidates -= self.mines
             if len(self.file_candidates) == 1 and self.proven_file is None:
                 fcell = next(iter(self.file_candidates))
@@ -206,11 +206,11 @@ class PropositionalKB:
                     self.cnf_clauses.add(frozenset({(sym_mine(fcell), False)}))
                     changed = True
 
-            # 2. Unit propagation on tremor clauses
+            
             active_clauses = []
             for orig, nbrs in self.tremor_clauses:
                 if any(n in self.mines for n in nbrs):
-                    continue  # Already satisfied
+                    continue  
                 unknown = [n for n in nbrs if n not in self.safe]
                 if len(unknown) == 1:
                     m = unknown[0]
@@ -222,7 +222,6 @@ class PropositionalKB:
                 elif len(unknown) > 1:
                     active_clauses.append((orig, set(unknown)))
 
-            # 3. Exact connected-component model checking on remaining frontier
             if active_clauses:
                 new_safe, new_mines = self._model_check_frontier(active_clauses)
                 for s in new_safe:
@@ -244,7 +243,6 @@ class PropositionalKB:
         Partition active tremor clauses into connected components and enumerate
         all valid mine assignments per component, respecting global mine bounds (3..5).
         """
-        # Build adjacency between frontier cells sharing a tremor clause
         frontier = set()
         adj = defaultdict(set)
         for _, unk in active_clauses:
@@ -255,7 +253,6 @@ class PropositionalKB:
                     adj[unk_list[i]].add(unk_list[j])
                     adj[unk_list[j]].add(unk_list[i])
 
-        # Connected components of frontier cells
         visited_f = set()
         components = []
         for cell in frontier:
@@ -278,18 +275,15 @@ class PropositionalKB:
         total_unk = len(set(ALL_CELLS) - self.safe - self.mines)
         p_prior = min(0.5, max(0.01, (4.0 - len(self.mines)) / max(1, total_unk)))
 
-        # Solve each component independently (by mine count k)
-        comp_solutions = []  # list of dict[k -> list[frozenset of mine cells]]
+        comp_solutions = []
         for comp in components:
             comp_set = set(comp)
             comp_clauses = [unk for _, unk in active_clauses if unk <= comp_set]
             sols_by_k = defaultdict(list)
 
-            # If component is small (<= 16 cells), enumerate with backtracking
             if len(comp) <= 16:
                 self._backtrack_component(comp, 0, set(), comp_clauses, max_rem, sols_by_k)
             else:
-                # Fallback heuristic if a component ever grows very large
                 comp_solutions.append(None)
                 continue
             comp_solutions.append(sols_by_k)
@@ -301,8 +295,6 @@ class PropositionalKB:
         if any(s is None for s in comp_solutions):
             return new_safe, new_mines
 
-        # Combine components respecting global mine bounds [min_rem, max_rem]
-        # and Bayesian prior weight p^k * (1-p)^(|comp|-k)
         for idx, comp in enumerate(components):
             other_counts = {0: 1.0}
             for j, sols_j in enumerate(comp_solutions):
@@ -346,7 +338,6 @@ class PropositionalKB:
     def _backtrack_component(self, comp, idx, chosen, clauses, max_mines, sols_by_k):
         if len(chosen) > max_mines:
             return
-        # Prune if any clause has all its cells decided and none chosen
         decided = set(comp[:idx])
         for cl in clauses:
             if not (cl & chosen) and (cl <= decided):
@@ -355,9 +346,7 @@ class PropositionalKB:
             sols_by_k[len(chosen)].append(frozenset(chosen))
             return
         cell = comp[idx]
-        # Branch 1: cell is safe
         self._backtrack_component(comp, idx + 1, chosen, clauses, max_mines, sols_by_k)
-        # Branch 2: cell is mine
         chosen.add(cell)
         self._backtrack_component(comp, idx + 1, chosen, clauses, max_mines, sols_by_k)
         chosen.remove(cell)
@@ -375,7 +364,6 @@ class PropositionalKB:
             elif c not in self.mine_probs:
                 self.mine_probs[c] = base_p
 
-    # ---- ASK interface -------------------------------------------------
     def is_safe(self, cell):
         return cell in self.safe
 

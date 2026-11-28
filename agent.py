@@ -44,7 +44,7 @@ def bfs_path(start, goals, passable, visited=None):
                     q.append(path + [nxt])
         return None
 
-    # Dijkstra with lexicographic cost: (steps, visited_cells_crossed)
+    
     pq = [(0, 0, start, [start])]
     best = {start: (0, 0)}
     while pq:
@@ -82,7 +82,7 @@ class DeadDropAgent:
         self.intel = IntelEngine(sim)
         self.log_file = log_file
         self.step_num = 0
-        self.current_plan = []  # queued cells to step through
+        self.current_plan = [] 
 
     def log(self, msg):
         if self.log_file is not None:
@@ -92,19 +92,16 @@ class DeadDropAgent:
         self.step_num += 1
         pos = percept["pos"]
 
-        # 1. TELL both KBs
         self.prop_kb.tell(percept)
         fol_new = self.fol_kb.tell_percept(percept)
         fol_sync = self.fol_kb.sync_from_prop_kb(self.prop_kb)
         all_new_fol = fol_new + fol_sync
 
-        # 2. Revise intel against proven KB facts
         dropped = self.intel.revise_with_kb(self.prop_kb)
 
         self.log(f"--- STEP {self.step_num} | pos={pos} tremor={percept['tremor']} signal={percept['signal']} has_file={percept['has_file']} left={percept['actions_left']} ---")
         self.log(f"TELL: Visited({pos}), Safe_count={len(self.prop_kb.safe)}, Mines_proven={sorted(self.prop_kb.mines)}, File_cands={len(self.prop_kb.file_candidates)}")
 
-        # Log threat level of each surrounding block
         threat_parts = []
         for n in neighbours(pos):
             if n in self.prop_kb.mines:
@@ -126,7 +123,6 @@ class DeadDropAgent:
         for rep in dropped:
             self.log(f"INTEL REVISED (DROPPED {rep['report_id']}): {rep['claim']} at {rep['cell']} -> {rep['drop_reason']}")
 
-        # 3. If carrying the file, extract at MP or BFS home along safe cells
         if percept["has_file"]:
             if pos == MP:
                 ok, proof = self.fol_kb.backward_chain(Atom("Retrievable", ()))
@@ -142,7 +138,7 @@ class DeadDropAgent:
                 self.log(f"ACTION: {act}")
                 return act
 
-        # 4. If file location is proven and reachable safely, go directly to it
+        
         if self.prop_kb.proven_file is not None:
             fcell = self.prop_kb.proven_file
             path = bfs_path(pos, {fcell}, self.prop_kb.safe)
@@ -154,7 +150,7 @@ class DeadDropAgent:
                 self.log(f"ACTION: {act} (heading to proven file {fcell})")
                 return act
 
-        # 5. Explore best reachable unvisited safe cell
+        
         safe_unvisited = self.prop_kb.safe - self.prop_kb.visited - self.prop_kb.mines
         best_path = None
         best_score = -1e9
@@ -163,7 +159,7 @@ class DeadDropAgent:
         file_cands = self.prop_kb.get_file_candidates()
         sig = percept["signal"]
 
-        # If we have a STRONG/WEAK signal, prioritize safe file candidates directly
+        
         if sig in ("STRONG", "WEAK"):
             safe_cands = safe_unvisited & file_cands
             if safe_cands:
@@ -191,7 +187,7 @@ class DeadDropAgent:
                     elim = 0
                 in_cands = 4.0 if goal in file_cands else 0.0
                 ml_prior = self.intel.get_file_prior(goal)
-                # Info gain per step + local momentum bonus to avoid zigzagging
+                
                 momentum = 0.35 if dist == 1 else 0.0
                 score = (elim * 1.5 + in_cands + 3.0 * ml_prior) / (dist + 0.5) + momentum - 0.35 * dist
                 if score > best_score:
@@ -207,7 +203,7 @@ class DeadDropAgent:
             self.log(f"ACTION: {act}")
             return act
 
-        # 6. Calculated risk fallback: no provably safe unvisited cells remain
+        
         risk_candidates = set()
         for sc in self.prop_kb.safe:
             for n in neighbours(sc):
@@ -220,7 +216,7 @@ class DeadDropAgent:
         best_p_mine = 1.0
 
         for cand in risk_candidates:
-            # Path through safe cells to `cand` (allowing `cand` only as final step)
+            
             path = bfs_path(pos, {cand}, self.prop_kb.safe)
             if path is None:
                 continue
@@ -247,7 +243,6 @@ class DeadDropAgent:
             self.log(f"ACTION: {act}")
             return act
 
-        # Fallback if somehow trapped
         self.log("ACTION: ('EXTRACT',) [No moves available]")
         return ("EXTRACT",)
 

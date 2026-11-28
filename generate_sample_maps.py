@@ -28,7 +28,6 @@ SAMPLE_SPECS = {
         "seed": 202,
     },
     "map_E": {
-        # Tricky chokepoint near start to test frontier model checking / risk fallback
         "file": [6, 6],
         "mines": [[1, 3], [3, 1], [3, 3], [5, 5], [7, 4]],
         "seed": 303,
@@ -41,7 +40,7 @@ def make_map(name, spec):
     fcell = tuple(spec["file"])
     mines = [tuple(m) for m in spec["mines"]]
 
-    # 1. Write map JSON
+   
     map_json = {
         "size": 8,
         "mp": [1, 1],
@@ -55,7 +54,6 @@ def make_map(name, spec):
     mdir = os.path.join(MAPS_DIR, name)
     os.makedirs(mdir, exist_ok=True)
 
-    # 2. Generate 14 intel_live.csv reports (mix of accurate & inaccurate)
     sources = ["DRONE", "INFORMANT", "SIGINT", "SATELLITE"]
     rows = []
     for i in range(1, 15):
@@ -87,8 +85,6 @@ def make_map(name, spec):
             "signal": round(rng.uniform(0.2, 0.95), 2),
         })
     pd.DataFrame(rows).to_csv(os.path.join(mdir, "intel_live.csv"), index=False)
-
-    # 3. Generate 42 sigint_pings.csv (clustered near file + noise)
     pings = []
     for i in range(1, 43):
         if i <= 26:
@@ -100,13 +96,12 @@ def make_map(name, spec):
         pings.append({"ping_id": f"P{i:02d}", "x": round(x, 2), "y": round(y, 2)})
     pd.DataFrame(pings).to_csv(os.path.join(mdir, "sigint_pings.csv"), index=False)
 
-    # 4. Generate 5 listening_posts.csv matching ping_calibration relationship
     lp_rows = []
     for i in range(1, 6):
         pr, pc = rng.randint(1, 8), rng.randint(1, 8)
         foliage = round(rng.uniform(0.1, 0.95), 2)
         d = math.hypot(pr - fcell[0], pc - fcell[1])
-        # Approximate calibration: strength_dbm ~ -35 - 5.5*d - 12*foliage + noise
+        
         strength = round(-35.0 - 5.5 * d - 12.0 * foliage + rng.gauss(0, 1.5), 1)
         lp_rows.append({
             "post_id": f"L{i}",

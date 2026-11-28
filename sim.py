@@ -75,7 +75,6 @@ class Sim:
         self._data_dir = data_dir
         self._reset_state()
 
-    # ---- convenience for practice runs -------------------------------
     @classmethod
     def practice(cls, name, kit_dir=None):
         kit_dir = kit_dir or os.path.dirname(os.path.abspath(__file__))
@@ -83,14 +82,12 @@ class Sim:
                    os.path.join(kit_dir, "maps", name),
                    os.path.join(kit_dir, "data"))
 
-    # ---- file locations ------------------------------------------------
     def data_path(self, name):
         return os.path.join(self._data_dir, name)
 
     def map_path(self, name):
         return os.path.join(self._map_dir, name)
 
-    # ---- the game ------------------------------------------------------
     def _reset_state(self):
         self._pos = MP
         self._alive = True
@@ -172,7 +169,6 @@ class Sim:
         self._trace.append((action, result, self._pos))
         return self._percept(result)
 
-    # ---- results (for practice and for the scorer) ---------------------
     def summary(self):
         return {
             "map": self.name,

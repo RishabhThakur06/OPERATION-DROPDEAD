@@ -174,7 +174,6 @@ class FirstOrderKB:
             for c2 in all_cells:
                 if manhattan(c1, c2) <= 2:
                     self.tell_fact(Atom("Within2", (c1, c2)))
-        # Start cell and its immediate neighbours are always clear
         for c in (MP, (1, 2), (2, 1)):
             self.tell_fact(Atom("Safe", (c,)))
 
@@ -306,13 +305,12 @@ class FirstOrderKB:
         if g in visited_goals or depth > max_depth:
             return None
 
-        # 1. Check ground facts directly
+        
         for fact in self.facts_by_pred.get(g.pred, ()):
             t2 = unify(g, fact, theta)
             if t2 is not None:
                 return t2, [f"FACT: {fact}"]
 
-        # 2. Try matching Horn rule heads
         visited_goals = visited_goals | {g}
         for rule in self.rules:
             std_rule = standardize_apart(rule)

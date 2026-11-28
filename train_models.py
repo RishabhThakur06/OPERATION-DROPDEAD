@@ -93,15 +93,10 @@ def train_intel_classifier():
     plt.savefig(os.path.join(MODEL_DIR, "roc_curve.png"), dpi=150)
     plt.close()
 
-    # Fit best pipeline on full dataset
     best_pipe.fit(X, y)
     joblib.dump(best_pipe, os.path.join(MODEL_DIR, "intel_clf.joblib"))
     print(f"[Intel] Saved best model: {best_name} (CV AUC={best_auc:.4f})")
 
-    # Cost-based threshold analysis:
-    # False positive on CLEAR (trusting a bad CLEAR -> mine) costs -50.
-    # Detour / extra check costs -1.
-    # Optimal threshold tau satisfies: P(accurate) * 0 + (1 - P) * (-50) >= -1 => P >= 49/50 = 0.98 (or practical 0.85+)
     best_probs = results[best_name]["probs"]
     for tau in [0.50, 0.70, 0.80, 0.85, 0.90]:
         p_t = (best_probs >= tau).astype(int)

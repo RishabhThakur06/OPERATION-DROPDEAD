@@ -65,12 +65,12 @@ class IntelEngine:
         if len(df) < 3:
             return heatmap
 
-        coords = df[["x", "y"]].values  # x=col, y=row
+        coords = df[["x", "y"]].values  
         k = min(3, len(df))
         km = KMeans(n_clusters=k, n_init=10, random_state=42)
         labels = km.fit_predict(coords)
         counts = np.bincount(labels, minlength=k)
-        centers = km.cluster_centers_  # (x=col, y=row)
+        centers = km.cluster_centers_  
 
         for r in range(1, SIZE + 1):
             for c in range(1, SIZE + 1):
