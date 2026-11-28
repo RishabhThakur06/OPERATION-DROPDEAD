@@ -2,32 +2,32 @@
 --- STEP 1 | pos=(1, 1) tremor=False signal=NONE has_file=False left=100 ---
 TELL: Visited((1, 1)), Safe_count=3, Mines_proven=[], File_cands=58
 SURROUNDING THREAT: (2, 1)=SAFE(0.00) | (1, 2)=SAFE(0.00)
-FOL ForwardChain: Eliminated((1, 3))[R_EliminatedFromNoSignal], Eliminated((2, 2))[R_EliminatedFromNoSignal], Eliminated((1, 2))[R_EliminatedFromNoSignal], Eliminated((1, 1))[R_EliminatedFromNoSignal], Eliminated((2, 1))[R_EliminatedFromNoSignal], Eliminated((3, 1))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Eliminated((1, 1))[R_EliminatedFromNoSignal], Eliminated((2, 2))[R_EliminatedFromNoSignal], Eliminated((1, 2))[R_EliminatedFromNoSignal], Eliminated((2, 1))[R_EliminatedFromNoSignal], Eliminated((3, 1))[R_EliminatedFromNoSignal], Eliminated((1, 3))[R_EliminatedFromNoSignal]
 INTEL REVISED (DROPPED R13): FILE at (3, 1) -> KB eliminated (3, 1) as FILE candidate
 ASK Safe((2, 1))? [Target=(2, 1), ev_per_step=3.004] -> True | Proof: ['FACT: Safe((2, 1))']
 ACTION: ('MOVE', 'N')
 --- STEP 2 | pos=(2, 1) tremor=False signal=NONE has_file=False left=99 ---
 TELL: Visited((2, 1)), Safe_count=5, Mines_proven=[], File_cands=55
 SURROUNDING THREAT: (3, 1)=SAFE(0.00) | (1, 1)=SAFE(0.00) | (2, 2)=SAFE(0.00)
-FOL ForwardChain: Safe((2, 2))[R_SafeFromNoTremor], Safe((3, 1))[R_SafeFromNoTremor], Eliminated((4, 1))[R_EliminatedFromNoSignal], Eliminated((2, 3))[R_EliminatedFromNoSignal], Eliminated((3, 2))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((3, 1))[R_SafeFromNoTremor], Safe((2, 2))[R_SafeFromNoTremor], Eliminated((2, 3))[R_EliminatedFromNoSignal], Eliminated((3, 2))[R_EliminatedFromNoSignal], Eliminated((4, 1))[R_EliminatedFromNoSignal]
 ASK Safe((3, 1))? [Target=(3, 1), ev_per_step=3.004] -> True | Proof: ['FACT: Safe((3, 1))']
 ACTION: ('MOVE', 'N')
 --- STEP 3 | pos=(3, 1) tremor=False signal=NONE has_file=False left=98 ---
 TELL: Visited((3, 1)), Safe_count=7, Mines_proven=[], File_cands=52
 SURROUNDING THREAT: (4, 1)=SAFE(0.00) | (2, 1)=SAFE(0.00) | (3, 2)=SAFE(0.00)
-FOL ForwardChain: Safe((3, 2))[R_SafeFromNoTremor], Safe((4, 1))[R_SafeFromNoTremor], Eliminated((5, 1))[R_EliminatedFromNoSignal], Eliminated((3, 3))[R_EliminatedFromNoSignal], Eliminated((4, 2))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((4, 1))[R_SafeFromNoTremor], Safe((3, 2))[R_SafeFromNoTremor], Eliminated((5, 1))[R_EliminatedFromNoSignal], Eliminated((3, 3))[R_EliminatedFromNoSignal], Eliminated((4, 2))[R_EliminatedFromNoSignal]
 ASK Safe((4, 1))? [Target=(4, 1), ev_per_step=3.005] -> True | Proof: ['FACT: Safe((4, 1))']
 ACTION: ('MOVE', 'N')
 --- STEP 4 | pos=(4, 1) tremor=False signal=NONE has_file=False left=97 ---
 TELL: Visited((4, 1)), Safe_count=9, Mines_proven=[], File_cands=49
 SURROUNDING THREAT: (5, 1)=SAFE(0.00) | (3, 1)=SAFE(0.00) | (4, 2)=SAFE(0.00)
-FOL ForwardChain: Safe((5, 1))[R_SafeFromNoTremor], Safe((4, 2))[R_SafeFromNoTremor], Eliminated((4, 3))[R_EliminatedFromNoSignal], Eliminated((6, 1))[R_EliminatedFromNoSignal], Eliminated((5, 2))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((5, 1))[R_SafeFromNoTremor], Safe((4, 2))[R_SafeFromNoTremor], Eliminated((5, 2))[R_EliminatedFromNoSignal], Eliminated((4, 3))[R_EliminatedFromNoSignal], Eliminated((6, 1))[R_EliminatedFromNoSignal]
 ASK Safe((5, 1))? [Target=(5, 1), ev_per_step=3.018] -> True | Proof: ['FACT: Safe((5, 1))']
 ACTION: ('MOVE', 'N')
 --- STEP 5 | pos=(5, 1) tremor=True signal=NONE has_file=False left=96 ---
 TELL: Visited((5, 1)), Safe_count=9, Mines_proven=[], File_cands=46
 SURROUNDING THREAT: (6, 1)=HIGH(p=0.52, kb=0.52, intel=+0.00) | (4, 1)=SAFE(0.00) | (5, 2)=HIGH(p=0.53, kb=0.52, intel=+0.01)
-FOL ForwardChain: Eliminated((7, 1))[R_EliminatedFromNoSignal], Eliminated((5, 3))[R_EliminatedFromNoSignal], Eliminated((6, 2))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Eliminated((6, 2))[R_EliminatedFromNoSignal], Eliminated((5, 3))[R_EliminatedFromNoSignal], Eliminated((7, 1))[R_EliminatedFromNoSignal]
 ASK Safe((4, 1))? [Target=(4, 2), ev_per_step=0.501] -> True | Proof: ['FACT: Safe((4, 1))']
 ACTION: ('MOVE', 'S')
 --- STEP 6 | pos=(4, 1) tremor=False signal=NONE has_file=False left=95 ---
@@ -50,27 +50,27 @@ ACTION: ('MOVE', 'E')
 --- STEP 9 | pos=(3, 3) tremor=False signal=NONE has_file=False left=92 ---
 TELL: Visited((3, 3)), Safe_count=13, Mines_proven=[(5, 2)], File_cands=42
 SURROUNDING THREAT: (4, 3)=SAFE(0.00) | (2, 3)=SAFE(0.00) | (3, 4)=SAFE(0.00) | (3, 2)=SAFE(0.00)
-FOL ForwardChain: Safe((4, 3))[R_SafeFromNoTremor], Safe((3, 4))[R_SafeFromNoTremor], Safe((2, 3))[R_SafeFromNoTremor], Eliminated((2, 4))[R_EliminatedFromNoSignal], Eliminated((3, 5))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((2, 3))[R_SafeFromNoTremor], Safe((4, 3))[R_SafeFromNoTremor], Safe((3, 4))[R_SafeFromNoTremor], Eliminated((3, 5))[R_EliminatedFromNoSignal], Eliminated((2, 4))[R_EliminatedFromNoSignal]
 INTEL REVISED (DROPPED R04): CLEAR at (5, 2) -> KB proved (5, 2) is MINE
 ASK Safe((3, 4))? [Target=(3, 4), ev_per_step=5.006] -> True | Proof: ['FACT: Safe((3, 4))']
 ACTION: ('MOVE', 'E')
 --- STEP 10 | pos=(3, 4) tremor=False signal=NONE has_file=False left=91 ---
 TELL: Visited((3, 4)), Safe_count=16, Mines_proven=[(5, 2)], File_cands=37
 SURROUNDING THREAT: (4, 4)=SAFE(0.00) | (2, 4)=SAFE(0.00) | (3, 5)=SAFE(0.00) | (3, 3)=SAFE(0.00)
-FOL ForwardChain: Safe((4, 4))[R_SafeFromNoTremor], Safe((3, 5))[R_SafeFromNoTremor], Safe((2, 4))[R_SafeFromNoTremor], Eliminated((2, 5))[R_EliminatedFromNoSignal], Eliminated((3, 6))[R_EliminatedFromNoSignal], Eliminated((5, 4))[R_EliminatedFromNoSignal] (+2 more)
+FOL ForwardChain: Safe((4, 4))[R_SafeFromNoTremor], Safe((3, 5))[R_SafeFromNoTremor], Safe((2, 4))[R_SafeFromNoTremor], Eliminated((3, 6))[R_EliminatedFromNoSignal], Eliminated((5, 4))[R_EliminatedFromNoSignal], Eliminated((4, 5))[R_EliminatedFromNoSignal] (+2 more)
 INTEL REVISED (DROPPED R12): FILE at (2, 5) -> KB eliminated (2, 5) as FILE candidate
 ASK Safe((3, 5))? [Target=(3, 5), ev_per_step=5.009] -> True | Proof: ['FACT: Safe((3, 5))']
 ACTION: ('MOVE', 'E')
 --- STEP 11 | pos=(3, 5) tremor=False signal=NONE has_file=False left=90 ---
 TELL: Visited((3, 5)), Safe_count=19, Mines_proven=[(5, 2)], File_cands=32
 SURROUNDING THREAT: (4, 5)=SAFE(0.00) | (2, 5)=SAFE(0.00) | (3, 6)=SAFE(0.00) | (3, 4)=SAFE(0.00)
-FOL ForwardChain: Safe((3, 6))[R_SafeFromNoTremor], Safe((4, 5))[R_SafeFromNoTremor], Safe((2, 5))[R_SafeFromNoTremor], Eliminated((4, 6))[R_EliminatedFromNoSignal], Eliminated((5, 5))[R_EliminatedFromNoSignal], Eliminated((1, 5))[R_EliminatedFromNoSignal] (+2 more)
+FOL ForwardChain: Safe((3, 6))[R_SafeFromNoTremor], Safe((4, 5))[R_SafeFromNoTremor], Safe((2, 5))[R_SafeFromNoTremor], Eliminated((3, 7))[R_EliminatedFromNoSignal], Eliminated((4, 6))[R_EliminatedFromNoSignal], Eliminated((1, 5))[R_EliminatedFromNoSignal] (+2 more)
 ASK Safe((3, 6))? [Target=(3, 6), ev_per_step=5.011] -> True | Proof: ['FACT: Safe((3, 6))']
 ACTION: ('MOVE', 'E')
 --- STEP 12 | pos=(3, 6) tremor=True signal=NONE has_file=False left=89 ---
 TELL: Visited((3, 6)), Safe_count=19, Mines_proven=[(5, 2)], File_cands=27
 SURROUNDING THREAT: (4, 6)=MED(p=0.50, kb=0.36, intel=+0.14) | (2, 6)=MED(p=0.36, kb=0.36, intel=+0.00) | (3, 7)=MED(p=0.36, kb=0.36, intel=+0.00) | (3, 5)=SAFE(0.00)
-FOL ForwardChain: Eliminated((4, 7))[R_EliminatedFromNoSignal], Eliminated((5, 6))[R_EliminatedFromNoSignal], Eliminated((1, 6))[R_EliminatedFromNoSignal], Eliminated((3, 8))[R_EliminatedFromNoSignal], Eliminated((2, 7))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Eliminated((5, 6))[R_EliminatedFromNoSignal], Eliminated((3, 8))[R_EliminatedFromNoSignal], Eliminated((4, 7))[R_EliminatedFromNoSignal], Eliminated((1, 6))[R_EliminatedFromNoSignal], Eliminated((2, 7))[R_EliminatedFromNoSignal]
 INTEL REVISED (DROPPED R14): FILE at (4, 7) -> KB eliminated (4, 7) as FILE candidate
 ASK Safe((3, 5))? [Target=(4, 5), ev_per_step=0.506] -> True | Proof: ['FACT: Safe((3, 5))']
 ACTION: ('MOVE', 'W')
@@ -94,7 +94,7 @@ ACTION: ('MOVE', 'N')
 --- STEP 16 | pos=(5, 4) tremor=False signal=NONE has_file=False left=85 ---
 TELL: Visited((5, 4)), Safe_count=23, Mines_proven=[(4, 6), (5, 2)], File_cands=23
 SURROUNDING THREAT: (6, 4)=SAFE(0.00) | (4, 4)=SAFE(0.00) | (5, 5)=SAFE(0.00) | (5, 3)=SAFE(0.00)
-FOL ForwardChain: Safe((5, 3))[R_SafeFromNoTremor], Safe((6, 4))[R_SafeFromNoTremor], Safe((5, 5))[R_SafeFromNoTremor], Eliminated((6, 3))[R_EliminatedFromNoSignal], Eliminated((7, 4))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((5, 3))[R_SafeFromNoTremor], Safe((6, 4))[R_SafeFromNoTremor], Safe((5, 5))[R_SafeFromNoTremor], Eliminated((7, 4))[R_EliminatedFromNoSignal], Eliminated((6, 3))[R_EliminatedFromNoSignal]
 INTEL REVISED (DROPPED R05): CLEAR at (4, 6) -> KB proved (4, 6) is MINE
 INTEL REVISED (DROPPED R07): CLEAR at (4, 6) -> KB proved (4, 6) is MINE
 ASK Safe((6, 4))? [Target=(6, 4), ev_per_step=4.009] -> True | Proof: ['FACT: Safe((6, 4))']
@@ -102,13 +102,13 @@ ACTION: ('MOVE', 'N')
 --- STEP 17 | pos=(6, 4) tremor=False signal=NONE has_file=False left=84 ---
 TELL: Visited((6, 4)), Safe_count=26, Mines_proven=[(4, 6), (5, 2)], File_cands=19
 SURROUNDING THREAT: (7, 4)=SAFE(0.00) | (5, 4)=SAFE(0.00) | (6, 5)=SAFE(0.00) | (6, 3)=SAFE(0.00)
-FOL ForwardChain: Safe((7, 4))[R_SafeFromNoTremor], Safe((6, 3))[R_SafeFromNoTremor], Safe((6, 5))[R_SafeFromNoTremor], Eliminated((8, 4))[R_EliminatedFromNoSignal], Eliminated((7, 5))[R_EliminatedFromNoSignal], Eliminated((7, 3))[R_EliminatedFromNoSignal] (+1 more)
+FOL ForwardChain: Safe((6, 3))[R_SafeFromNoTremor], Safe((6, 5))[R_SafeFromNoTremor], Safe((7, 4))[R_SafeFromNoTremor], Eliminated((7, 5))[R_EliminatedFromNoSignal], Eliminated((7, 3))[R_EliminatedFromNoSignal], Eliminated((6, 6))[R_EliminatedFromNoSignal] (+1 more)
 ASK Safe((7, 4))? [Target=(7, 4), ev_per_step=4.038] -> True | Proof: ['FACT: Safe((7, 4))']
 ACTION: ('MOVE', 'N')
 --- STEP 18 | pos=(7, 4) tremor=True signal=NONE has_file=False left=83 ---
 TELL: Visited((7, 4)), Safe_count=26, Mines_proven=[(4, 6), (5, 2)], File_cands=15
 SURROUNDING THREAT: (8, 4)=HIGH(p=0.59, kb=0.35, intel=+0.24) | (6, 4)=SAFE(0.00) | (7, 5)=MED(p=0.35, kb=0.35, intel=+0.00) | (7, 3)=MED(p=0.35, kb=0.35, intel=+0.00)
-FOL ForwardChain: Eliminated((7, 2))[R_EliminatedFromNoSignal], Eliminated((8, 3))[R_EliminatedFromNoSignal], Eliminated((7, 6))[R_EliminatedFromNoSignal], Eliminated((8, 5))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Eliminated((7, 6))[R_EliminatedFromNoSignal], Eliminated((8, 5))[R_EliminatedFromNoSignal], Eliminated((7, 2))[R_EliminatedFromNoSignal], Eliminated((8, 3))[R_EliminatedFromNoSignal]
 ASK Safe((6, 4))? [Target=(6, 5), ev_per_step=0.509] -> True | Proof: ['FACT: Safe((6, 4))']
 ACTION: ('MOVE', 'S')
 --- STEP 19 | pos=(6, 4) tremor=False signal=NONE has_file=False left=82 ---
@@ -125,7 +125,7 @@ ACTION: ('MOVE', 'E')
 --- STEP 21 | pos=(6, 6) tremor=True signal=NONE has_file=False left=80 ---
 TELL: Visited((6, 6)), Safe_count=28, Mines_proven=[(4, 6), (5, 2)], File_cands=10
 SURROUNDING THREAT: (7, 6)=MED(p=0.35, kb=0.35, intel=+0.00) | (5, 6)=MED(p=0.35, kb=0.35, intel=+0.00) | (6, 7)=MED(p=0.35, kb=0.35, intel=+0.00) | (6, 5)=SAFE(0.00)
-FOL ForwardChain: Eliminated((8, 6))[R_EliminatedFromNoSignal], Eliminated((5, 7))[R_EliminatedFromNoSignal], Eliminated((6, 8))[R_EliminatedFromNoSignal], Eliminated((7, 7))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Eliminated((6, 8))[R_EliminatedFromNoSignal], Eliminated((7, 7))[R_EliminatedFromNoSignal], Eliminated((8, 6))[R_EliminatedFromNoSignal], Eliminated((5, 7))[R_EliminatedFromNoSignal]
 ASK Safe((6, 5))? [Target=(7, 5), ev_per_step=0.018] -> True | Proof: ['FACT: Safe((6, 5))']
 ACTION: ('MOVE', 'W')
 --- STEP 22 | pos=(6, 5) tremor=False signal=NONE has_file=False left=79 ---
@@ -136,13 +136,13 @@ ACTION: ('MOVE', 'N')
 --- STEP 23 | pos=(7, 5) tremor=False signal=NONE has_file=False left=78 ---
 TELL: Visited((7, 5)), Safe_count=30, Mines_proven=[(4, 6), (5, 2)], File_cands=10
 SURROUNDING THREAT: (8, 5)=SAFE(0.00) | (6, 5)=SAFE(0.00) | (7, 6)=SAFE(0.00) | (7, 4)=SAFE(0.00)
-FOL ForwardChain: Safe((8, 5))[R_SafeFromNoTremor], Safe((7, 6))[R_SafeFromNoTremor]
+FOL ForwardChain: Safe((7, 6))[R_SafeFromNoTremor], Safe((8, 5))[R_SafeFromNoTremor]
 ASK Safe((7, 6))? [Target=(7, 6), ev_per_step=2.030] -> True | Proof: ['FACT: Safe((7, 6))']
 ACTION: ('MOVE', 'E')
 --- STEP 24 | pos=(7, 6) tremor=False signal=NONE has_file=False left=77 ---
 TELL: Visited((7, 6)), Safe_count=32, Mines_proven=[(4, 6), (5, 2)], File_cands=8
 SURROUNDING THREAT: (8, 6)=SAFE(0.00) | (6, 6)=SAFE(0.00) | (7, 7)=SAFE(0.00) | (7, 5)=SAFE(0.00)
-FOL ForwardChain: Safe((8, 6))[R_SafeFromNoTremor], Safe((7, 7))[R_SafeFromNoTremor], Eliminated((7, 8))[R_EliminatedFromNoSignal], Eliminated((8, 7))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((8, 6))[R_SafeFromNoTremor], Safe((7, 7))[R_SafeFromNoTremor], Eliminated((8, 7))[R_EliminatedFromNoSignal], Eliminated((7, 8))[R_EliminatedFromNoSignal]
 ASK Safe((8, 6))? [Target=(8, 6), ev_per_step=1.030] -> True | Proof: ['FACT: Safe((8, 6))']
 ACTION: ('MOVE', 'N')
 --- STEP 25 | pos=(8, 6) tremor=False signal=NONE has_file=False left=76 ---
@@ -207,19 +207,19 @@ ACTION: ('MOVE', 'N')
 --- STEP 36 | pos=(6, 3) tremor=False signal=NONE has_file=False left=65 ---
 TELL: Visited((6, 3)), Safe_count=38, Mines_proven=[(4, 6), (5, 2), (5, 6), (8, 4)], File_cands=6
 SURROUNDING THREAT: (7, 3)=SAFE(0.00) | (5, 3)=SAFE(0.00) | (6, 4)=SAFE(0.00) | (6, 2)=SAFE(0.00)
-FOL ForwardChain: Safe((6, 2))[R_SafeFromNoTremor], Safe((7, 3))[R_SafeFromNoTremor]
+FOL ForwardChain: Safe((7, 3))[R_SafeFromNoTremor], Safe((6, 2))[R_SafeFromNoTremor]
 ASK Safe((7, 3))? [Target=(7, 3), ev_per_step=1.060] -> True | Proof: ['FACT: Safe((7, 3))']
 ACTION: ('MOVE', 'N')
 --- STEP 37 | pos=(7, 3) tremor=False signal=NONE has_file=False left=64 ---
 TELL: Visited((7, 3)), Safe_count=40, Mines_proven=[(4, 6), (5, 2), (5, 6), (8, 4)], File_cands=5
 SURROUNDING THREAT: (8, 3)=SAFE(0.00) | (6, 3)=SAFE(0.00) | (7, 4)=SAFE(0.00) | (7, 2)=SAFE(0.00)
-FOL ForwardChain: Safe((8, 3))[R_SafeFromNoTremor], Safe((7, 2))[R_SafeFromNoTremor], Eliminated((8, 2))[R_EliminatedFromNoSignal]
+FOL ForwardChain: Safe((7, 2))[R_SafeFromNoTremor], Safe((8, 3))[R_SafeFromNoTremor], Eliminated((8, 2))[R_EliminatedFromNoSignal]
 ASK Safe((7, 2))? [Target=(7, 2), ev_per_step=1.115] -> True | Proof: ['FACT: Safe((7, 2))']
 ACTION: ('MOVE', 'W')
 --- STEP 38 | pos=(7, 2) tremor=False signal=WEAK has_file=False left=63 ---
 TELL: Visited((7, 2)), Safe_count=43, Mines_proven=[(4, 6), (5, 2), (5, 6), (8, 4)], File_cands=1
 SURROUNDING THREAT: (8, 2)=SAFE(0.00) | (6, 2)=SAFE(0.00) | (7, 3)=SAFE(0.00) | (7, 1)=SAFE(0.00)
-FOL ForwardChain: Safe((7, 1))[R_SafeFromNoTremor], Safe((8, 2))[R_SafeFromNoTremor], Retrievable()[R_RetrievableProven]
+FOL ForwardChain: Safe((8, 2))[R_SafeFromNoTremor], Safe((7, 1))[R_SafeFromNoTremor], Retrievable()[R_RetrievableProven]
 ASK Retrievable()? -> True | Proof: ['FACT: Retrievable()']
 ACTION: ('MOVE', 'W') (heading to proven file (8, 1), needed=14 <= left=63)
 --- STEP 39 | pos=(7, 1) tremor=False signal=STRONG has_file=False left=62 ---
